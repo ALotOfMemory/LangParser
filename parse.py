@@ -66,6 +66,3 @@ for token in code:
         error("invalid syntax on line " + str(line))
 # Print debug vars
 print("vars: " + str(vars))
-
-if __name__ == "__name__":
-    parse()
