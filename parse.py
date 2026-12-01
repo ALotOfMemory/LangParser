@@ -1,24 +1,39 @@
 import sys
 
+debug = True
+
+# Define colour codes
+RED = '\033[31m'
+GREEN = '\033[32m'
+YELLOW = '\033[33m'
+BLUE = '\033[34m'
+RESET = '\033[0m'
+
 code = []
 with open(sys.argv[1], "r") as file:
   code = file.readlines()
 code = [x.strip() for x in code]
 
 # Define code (currently placeholder)
-code = ["var str test = hoi", "print(test)"]
+#code = ["var str test = hoi", "print(test)"]
 
 # Make a var dictionairy
 vars = {}
 
 line = 0
 
+def debug(Message):
+    if debug:
+        print(f"{BLUE}Debug: {YELLOW}" + Message + f"{RESET}")
+    else:
+        print("DEBUG DISABLED")
+
 def error(Reason):
-    print("Error: " + Reason)
+    print(f"{RED}Error: {RESET}" + Reason)
     #sys.exit(Reason)
 
 def info(Message):
-    print("Info: " + Message)
+    print(f"{BLUE}Info: {YELLOW}" + Message + f"{RESET}")
 
 # Make tokens from code
 for token in code:
@@ -29,7 +44,7 @@ for token in code:
         if token.startswith("print('"):
             print(token.split("print('")[1].split("')")[0])
         elif token.startswith("print("):
-            print("variable name on line: " + str(line) + " is: " + token.split("print(")[1].split(")")[0])
+            debug("variable name on line: " + str(line) + " is: " + token.split("print(")[1].split(")")[0])
         # If variable
             if token.split("print(")[1].split(")")[0] in vars:
                 print(vars[token.split("print(")[1].split(")")[0]])
@@ -53,16 +68,16 @@ for token in code:
         if vartype == "str":
             value = str(value)
         elif vartype == "int":
-            value = str(value)
+            value = value
         elif vartype == "bool":
-            if value == "true" or value == "false":
+            if value == "True" or value == "False":
                 value = eval(value)
-            else: error("Incorrect syntax on line "+ line + "bool can't be " + str(value))
-        print("var "+token.split(" ")[1]+" "+token.split(" = ")[1])
+            else: error("Incorrect syntax on line "+ str(line) + " bool can't be " + str(value))
+        debug("var "+token.split(" ")[1]+" "+token.split(" = ")[1])
         vars[varname] = value
 
 
     else:
         error("invalid syntax on line " + str(line))
 # Print debug vars
-print("vars: " + str(vars))
+debug("vars: " + str(vars))
