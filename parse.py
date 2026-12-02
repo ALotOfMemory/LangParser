@@ -78,6 +78,7 @@ for token in code:
 
 
     else:
-        error("invalid syntax on line " + str(line))
+        if not token == "":
+            error("invalid syntax on line " + str(line))
 # Print debug vars
 debug("vars: " + str(vars))

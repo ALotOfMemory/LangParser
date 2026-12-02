@@ -2,6 +2,7 @@ var str string = test
 var int integer = 1
 var bool boolean = True
 
+
 print(string)
 print(integer)
 print(boolean)
